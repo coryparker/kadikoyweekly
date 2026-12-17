@@ -62,14 +62,17 @@ h1 {font-size:clamp(3rem,5.2vw,3.85rem);line-height:1}
 .bio {margin-top:.85rem;row-gap:.85rem}
 .bio p,#unconfirmed p {font-size:.985rem;line-height:1.56;text-wrap:pretty}
 .bio p+p {margin-top:.85rem}
-.projects {align-items:stretch;border-top:1px solid var(--line);padding-block:1.45rem}
-#unconfirmed {display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
-.projects h2 {font-size:2rem;margin-bottom:.45rem}
+.projects {align-items:stretch;column-gap:clamp(1rem,2vw,1.5rem);padding-bottom:1.5rem}
+.projects>section {min-width:0;container-type:inline-size;padding:clamp(1rem,2vw,1.5rem);border-radius:.5rem}
+#unconfirmed {display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;background:#fff2f6}
+#travel-map {background:#eef9f1}
+.projects h2 {font-size:2rem;font-size:clamp(1.65rem,8.35cqi,2.15rem);margin-bottom:.8rem}
+.game-title {display:inline-block;font:900 .96em/1 Impact,"Arial Black","Helvetica Neue",sans-serif;letter-spacing:-.055em;text-transform:uppercase;color:#271723}
 #unconfirmed p+p {margin-top:.55rem}
 #unconfirmed strong {font-weight:600}
 .actions {gap:0 1.4rem;flex:none;font-size:.92rem}
 #travel-map:not([hidden]) {display:flex;flex-direction:column}
-.map-frame {position:relative;flex:1;width:100%;min-width:0;isolation:isolate;overflow:hidden;min-height:13rem;background:#eff5f6;border-radius:.25rem;user-select:none;-webkit-user-select:none}
+.map-frame {position:relative;flex:1;width:100%;min-width:0;isolation:isolate;overflow:hidden;min-height:13rem;background:#dfefe7;border-radius:.25rem;user-select:none;-webkit-user-select:none}
 .atlas {position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline:none;-webkit-tap-highlight-color:transparent}
 .atlas.zoomed {touch-action:none}
 .atlas.over-pin {cursor:pointer}
@@ -107,7 +110,7 @@ footer {padding-block:1rem 1.6rem;border-top:1px solid var(--ink);justify-conten
   .jump {display:flex;gap:0 1.25rem;font-size:.9rem;margin:0 0 1rem;font-weight:500}
   .jump a {padding-block:.7rem}
   .work,.work section,#unconfirmed {display:block}
-  .projects {grid-template-columns:1fr;padding-block:1.1rem 1.4rem;row-gap:1rem}
+  .projects {grid-template-columns:minmax(0,1fr);padding-bottom:1.4rem;row-gap:1rem}
   .map-frame {flex:none;min-height:0;aspect-ratio:1.7}
   .work section+section {margin-top:1.8rem}
   .work h2,#about h2 {font-size:2rem}
@@ -147,6 +150,7 @@ footer {padding-block:1rem 1.6rem;border-top:1px solid var(--ink);justify-conten
   .clip h3 {font-size:1rem}
   .clip a {padding:0}
   .projects {break-inside:avoid;padding-block:.8rem 0}
+  .projects>section {padding:0;background:transparent!important;container-type:normal}
   .map-controls,.map-label {display:none}
   .map-frame {flex:1;aspect-ratio:auto;min-height:12rem;print-color-adjust:exact}
   #unconfirmed {display:block}
