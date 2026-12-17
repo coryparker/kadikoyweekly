@@ -13,6 +13,12 @@
   <meta property="og:url" content="https://coryparker.github.io/kadikoyweekly/portfolio.html">
   <link rel="stylesheet" href="cory-parker-portfolio.css?v=20261217blue">
   <script defer src="cory-travel-map.js?v=1"></script>
+  <style>
+    @supports (grid-template-rows: subgrid) {
+      #skills .skill-columns {row-gap:.18rem}
+      #skills ul {grid-row:span 4;grid-template-rows:subgrid}
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
@@ -37,16 +43,16 @@
         <h2 id="skills-heading">Skills</h2>
         <div class="skill-columns">
           <ul role="list">
-            <li>Copyediting (AP style)</li>
+            <li>Managing freelance writers</li>
+            <li>Copy editing (AP style)</li>
+            <li>Breaking news coverage</li>
             <li>Fact-checking</li>
-            <li>Breaking news</li>
-            <li>Team management</li>
           </ul>
           <ul role="list">
-            <li>WordPress &amp; CMS</li>
+            <li>CMS publishing (WordPress)</li>
+            <li>Headline writing &amp; SEO</li>
+            <li>Image sourcing &amp; editing</li>
             <li>HTML &amp; CSS</li>
-            <li>SEO headlines</li>
-            <li>Image sourcing</li>
           </ul>
         </div>
       </section>
