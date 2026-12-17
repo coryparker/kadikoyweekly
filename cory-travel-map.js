@@ -7,7 +7,7 @@
   const pins = map.querySelector('.pins');
   const label = section.querySelector('.map-label');
 
-  // Place names and approximate city centers, sorted by name.
+  // Name, approximate longitude, latitude and an optional lived-in flag.
   const places = [
     ["Alanya, Turkey", 32.0, 36.54],
     ["Almaty, Kazakhstan", 76.89, 43.24],
@@ -23,7 +23,7 @@
     ["Banská Bystrica, Slovakia", 19.15, 48.74],
     ["Bari, Italy", 16.87, 41.12],
     ["Battambang, Cambodia", 103.2, 13.1],
-    ["Batumi, Georgia", 41.64, 41.65],
+    ["Batumi, Georgia", 41.64, 41.65, true],
     ["Beijing, China", 116.41, 39.9],
     ["Belgrade, Serbia", 20.46, 44.81],
     ["Bender, Transnistria", 29.47, 46.83],
@@ -34,23 +34,23 @@
     ["Bratislava, Slovakia", 17.11, 48.15],
     ["Brussels, Belgium", 4.35, 50.85],
     ["Bucharest, Romania", 26.1, 44.43],
-    ["Budapest, Hungary", 19.04, 47.5],
+    ["Budapest, Hungary", 19.04, 47.5, true],
     ["Burgas, Bulgaria", 27.46, 42.51],
     ["Cairo, Egypt", 31.24, 30.04],
     ["Calangute, India", 73.76, 15.54],
     ["Cần Thơ, Vietnam", 105.79, 10.03],
-    ["Casablanca, Morocco", -7.59, 33.57],
+    ["Casablanca, Morocco", -7.59, 33.57, true],
     ["Catania, Italy", 15.09, 37.5],
     ["Chennai, India", 80.27, 13.08],
     ["Chiang Mai, Thailand", 98.99, 18.79],
     ["Chicago, Illinois", -87.63, 41.88],
     ["Chișinău, Moldova", 28.84, 47.02],
-    ["Colombo, Sri Lanka", 79.86, 6.93],
+    ["Colombo, Sri Lanka", 79.86, 6.93, true],
     ["Coron, Philippines", 120.2, 12.0],
     ["Da Nang, Vietnam", 108.2, 16.05],
     ["Dakar, Senegal", -17.47, 14.72],
     ["Dakhla, Western Sahara", -15.96, 23.68],
-    ["Dambulla, Sri Lanka", 80.65, 7.87],
+    ["Dambulla, Sri Lanka", 80.65, 7.87, true],
     ["Delhi, India", 77.22, 28.63],
     ["Dnipro, Ukraine", 35.05, 48.47],
     ["Doha, Qatar", 51.53, 25.29],
@@ -67,7 +67,7 @@
     ["Haskovo, Bulgaria", 25.56, 41.93],
     ["Ho Chi Minh City, Vietnam", 106.7, 10.78],
     ["Isparta, Turkey", 30.55, 37.76],
-    ["Istanbul, Turkey", 28.98, 41.01],
+    ["Istanbul, Turkey", 28.98, 41.01, true],
     ["Izmir, Turkey", 27.14, 38.42],
     ["Izmit, Turkey", 29.93, 40.77],
     ["Jaipur, India", 75.79, 26.91],
@@ -81,6 +81,7 @@
     ["Kutaisi, Georgia", 42.7, 42.27],
     ["Kuwait City, Kuwait", 47.98, 29.38],
     ["Kyiv, Ukraine", 30.52, 50.45],
+    ["Las Vegas, Nevada", -115.14, 36.17],
     ["Ljubljana, Slovenia", 14.51, 46.06],
     ["Łódź, Poland", 19.46, 51.76],
     ["London, United Kingdom", -0.13, 51.51],
@@ -116,7 +117,7 @@
     ["Plovdiv, Bulgaria", 24.75, 42.13],
     ["Podgorica, Montenegro", 19.26, 42.44],
     ["Pokhara, Nepal", 83.98, 28.21],
-    ["Portland, Oregon", -122.68, 45.52],
+    ["Portland, Oregon", -122.68, 45.52, true],
     ["Prague, Czechia", 14.44, 50.08],
     ["Pristina, Kosovo", 21.17, 42.66],
     ["Puerto Princesa, Philippines", 118.74, 9.74],
@@ -129,8 +130,8 @@
     ["Saint-Louis, Senegal", -16.49, 16.03],
     ["Samsun, Turkey", 36.33, 41.29],
     ["San Francisco, California", -122.42, 37.77],
-    ["Sarajevo, Bosnia and Herzegovina", 18.41, 43.86],
-    ["Seattle, Washington", -122.33, 47.61],
+    ["Sarajevo, Bosnia and Herzegovina", 18.41, 43.86, true],
+    ["Seattle, Washington", -122.33, 47.61, true],
     ["Seoul, South Korea", 126.98, 37.57],
     ["Shkodër, Albania", 19.51, 42.07],
     ["Siem Reap, Cambodia", 103.86, 13.36],
@@ -143,10 +144,10 @@
     ["Szeged, Hungary", 20.15, 46.25],
     ["Tallinn, Estonia", 24.75, 59.44],
     ["Tangier, Morocco", -5.8, 35.77],
-    ["Tbilisi, Georgia", 44.8, 41.7],
+    ["Tbilisi, Georgia", 44.8, 41.7, true],
     ["Tiguent, Mauritania", -16.05, 17.17],
     ["Timișoara, Romania", 21.23, 45.76],
-    ["Tirana, Albania", 19.82, 41.33],
+    ["Tirana, Albania", 19.82, 41.33, true],
     ["Tiraspol, Transnistria", 29.63, 46.84],
     ["Trabzon, Turkey", 39.72, 41.0],
     ["Tuzla, Bosnia and Herzegovina", 18.68, 44.54],
@@ -155,7 +156,7 @@
     ["Valletta, Malta", 14.51, 35.9],
     ["Vancouver, Washington", -122.67, 45.63],
     ["Varanasi, India", 82.97, 25.32],
-    ["Varna, Bulgaria", 27.91, 43.21],
+    ["Varna, Bulgaria", 27.91, 43.21, true],
     ["Vasco da Gama, India", 73.81, 15.4],
     ["Vatican City, Vatican City", 12.45, 41.9],
     ["Vienna, Austria", 16.37, 48.21],
@@ -168,11 +169,21 @@
     ["Zagreb, Croatia", 15.98, 45.81],
     ["Zurich, Switzerland", 8.54, 47.38]
   ];
-  const dots = places.map(([name, lon, lat]) => {
-    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  const house = section.querySelector('#home-symbol').getAttribute('d');
+  const dots = places.map(([name, lon, lat, lived = false]) => {
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', lived ? 'path' : 'circle');
+    if (lived) {
+      dot.setAttribute('d', house);
+      dot.classList.add('home');
+    }
     pins.append(dot);
-    return {name, x:lon, y:-Math.asinh(Math.tan(lat * Math.PI / 180)) * 180 / Math.PI, dot};
+    return {name, lived, x:lon, y:-Math.asinh(Math.tan(lat * Math.PI / 180)) * 180 / Math.PI, dot};
   });
+
+  const homes = dots.filter(p => p.lived);
+  const visits = dots.filter(p => !p.lived);
+  const cityNames = names => names.slice(0, -1).join(', ') + ' and ' + names[names.length-1];
+  let markers = [];
 
   // Natural Earth 1:110m country outlines, projected to match the pins.
   land.setAttribute('d', coastline());
@@ -187,10 +198,10 @@
     if (active !== place) {
       if (active) {
         active.dot.classList.remove('active');
-        active.dot.setAttribute('r', radius);
+        if (!active.lived) active.dot.setAttribute('r', radius);
       }
       active = place;
-      label.textContent = place ? place.name : '';
+      label.textContent = place ? place.name + (place.lived ? ' · Lived in' : ' · Visited') : '';
       map.classList.toggle('over-pin', Boolean(place));
       if (place) {
         pins.append(place.dot);
@@ -198,12 +209,36 @@
       }
     }
     if (!place) return;
-    place.dot.setAttribute('r', radius + 2);
+    if (!place.lived) place.dot.setAttribute('r', radius + 2);
     const top = place.py - label.offsetHeight - 10;
     label.style.top = (top < 5 ? place.py + 10 : top) + 'px';
     label.style.left = clamp(place.px - label.offsetWidth / 2, 6, width - label.offsetWidth - 6) + 'px';
   }
 
+  // If houses overlap, share one icon until a tap or zoom separates them.
+  // Keep the individual coordinates and keyboard order intact.
+  function drawHomes() {
+    const groups = homes.slice();
+    const size = clamp(width / 36 + Math.log2(zoom), 12, 16);
+    for (const home of homes) home.dot.style.display = 'none';
+    for (let i = 0; i < groups.length; i++) {
+      const a = groups[i];
+      const j = groups.findIndex((b, n) => n > i && Math.hypot(b.px-a.px, b.py-a.py) < size+1);
+      if (j < 0) continue;
+      const b = groups.splice(j, 1)[0];
+      const members = [...(a.members || [a]), ...(b.members || [b])];
+      const mean = key => members.reduce((t, p) => t+p[key], 0) / members.length;
+      groups[i] = {name:cityNames(members.map(p=>p.name.split(',')[0])),
+        lived:true, members, dot:a.dot, x:mean('x'), y:mean('y'), px:mean('px'), py:mean('py')};
+      i = -1;
+    }
+    for (const p of groups) {
+      p.dot.style.display = '';
+      p.dot.setAttribute('transform', 'translate('+p.px+' '+p.py+') scale('+(size/14)+')');
+      pins.append(p.dot);
+    }
+    markers = visits.concat(groups);
+  }
   function draw() {
     width = map.clientWidth;
     height = map.clientHeight;
@@ -215,12 +250,20 @@
     for (const p of dots) {
       p.px = ox + p.x * scale;
       p.py = oy + p.y * scale;
+      if (p.lived) continue;
       p.dot.setAttribute('cx', p.px);
       p.dot.setAttribute('cy', p.py);
       p.dot.setAttribute('r', radius);
     }
+    drawHomes();
     map.classList.toggle('zoomed', zoom > 1);
-    highlight(active);
+    if (active && active.lived) {
+      const first = active.members ? active.members[0] : active;
+      highlight(markers.find(p => p === first || p.members?.includes(first)) || null);
+    } else if (active) {
+      pins.append(active.dot);
+      highlight(active);
+    }
   }
   function frame(x, y, next) {
     zoom = clamp(next, 1, 350);
@@ -240,14 +283,21 @@
   }
   function choose(p) {
     if (!p) return;
+    if (p.members) {
+      const near = Math.min(...p.members.flatMap((a,i) => p.members.slice(i+1).map(b => Math.hypot(a.px-b.px,a.py-b.py))));
+      highlight(null);
+      frame(p.x, p.y, zoom * clamp(30/near, 2, 25));
+      return;
+    }
     const crowded = dots.some(q => q !== p && Math.hypot(q.px - p.px, q.py - p.py) < 16);
     frame(p.x, p.y, Math.max(4, crowded ? zoom * 3 : zoom));
     highlight(p);
   }
   function nearest(x, y, distance) {
     let best = null;
-    for (const p of dots) {
+    for (const p of markers) {
       const d = Math.hypot(p.px - x, p.py - y);
+      if (p.lived && d <= 7) return p;
       if (d <= distance) { best = p; distance = d; }
     }
     return best;
@@ -316,9 +366,10 @@
     else if (e.key === 'Enter' && active) choose(active);
     else if (e.key.startsWith('Arrow')) {
       const step = ['ArrowLeft','ArrowUp'].includes(e.key) ? -1 : 1;
-      const i = active ? dots.indexOf(active) : step > 0 ? -1 : 0;
+      const i = active ? dots.indexOf(active.members?.[0] || active) : step > 0 ? -1 : 0;
       const p = dots[(i + step + dots.length) % dots.length];
-      frame(p.x, p.y, Math.max(zoom, 4));
+      const gap = p.lived ? Math.min(...homes.filter(q=>q!==p).map(q=>Math.hypot(q.x-p.x,q.y-p.y))) : Infinity;
+      frame(p.x, p.y, Math.max(zoom, 4, 20*zoom/(scale*gap)));
       highlight(p);
     } else return;
     e.preventDefault();
