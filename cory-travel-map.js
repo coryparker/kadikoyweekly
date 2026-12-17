@@ -100,6 +100,7 @@
     ["Munich, Germany", 11.58, 48.14],
     ["Mykolaiv, Ukraine", 31.99, 46.98],
     ["Naples, Italy", 14.27, 40.85],
+    ["Naryn, Kyrgyzstan", 76.0, 41.43],
     ["Nha Trang, Vietnam", 109.2, 12.24],
     ["Nice, France", 7.26, 43.71],
     ["Niš, Serbia", 21.9, 43.32],
