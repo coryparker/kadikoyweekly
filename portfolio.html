@@ -11,7 +11,7 @@
   <meta property="og:title" content="Cory Parker | Editor &amp; Writer">
   <meta property="og:description" content="Selected edits, bylines and an interactive story from six years in digital publishing.">
   <meta property="og:url" content="https://coryparker.github.io/kadikoyweekly/portfolio.html">
-  <link rel="stylesheet" href="cory-parker-portfolio.css?v=20261217d">
+  <link rel="stylesheet" href="cory-parker-portfolio.css?v=20261217e">
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
@@ -33,11 +33,8 @@
     <div class="intro">
       <p>I’ve spent six years writing and editing for digital publications. My work ranges from travel guides for Islands to food features for Tasting Table and entertainment news for Nicki Swift. I managed a team of writers and typically edited 10 to 12 stories a day.</p>
       <section id="skills" aria-labelledby="skills-heading">
-        <div class="skills-title">
-          <h2 id="skills-heading">Skills</h2>
-          <button type="button" aria-expanded="false" aria-controls="skill-lines" hidden>Show all 13</button>
-        </div>
-        <div id="skill-lines">
+        <h2 id="skills-heading">Skills</h2>
+        <div class="skill-columns">
           <ul role="list">
             <li>Copyediting</li>
             <li>Fact-checking</li>
@@ -56,15 +53,6 @@
             <li>Writer management and development</li>
           </ul>
         </div>
-        <script>
-          const skillToggle = document.querySelector('#skills button');
-          skillToggle.hidden = false;
-          skillToggle.addEventListener('click', () => {
-            const expanded = skillToggle.getAttribute('aria-expanded') === 'true';
-            skillToggle.setAttribute('aria-expanded', String(!expanded));
-            skillToggle.textContent = expanded ? 'Show all 13' : 'Show fewer';
-          });
-        </script>
       </section>
     </div>
     <nav class="jump" aria-label="Jump to a section">
