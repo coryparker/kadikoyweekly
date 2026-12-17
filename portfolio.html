@@ -11,7 +11,7 @@
   <meta property="og:title" content="Cory Parker | Editor &amp; Writer">
   <meta property="og:description" content="Selected edits, bylines and an interactive story from six years in digital publishing.">
   <meta property="og:url" content="https://coryparker.github.io/kadikoyweekly/portfolio.html">
-  <link rel="stylesheet" href="cory-parker-portfolio.css?v=20261217map1">
+  <link rel="stylesheet" href="cory-parker-portfolio.css?v=20261217map2">
   <script defer src="cory-travel-map.js?v=1"></script>
 </head>
 <body>
@@ -124,16 +124,19 @@
           <a href="https://github.com/coryparker/unconfirmed">View source <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><use href="#out"/></svg></a>
         </div>
       </section>
-      <section id="travel-map" aria-label="Places I’ve visited" hidden>
-        <svg class="atlas" tabindex="0" role="group" aria-label="Interactive map of places I’ve visited. Use the arrow keys to explore cities, plus or minus to zoom and Escape to reset.">
-          <path class="land" fill-rule="evenodd" vector-effect="non-scaling-stroke"></path>
-          <g class="pins" aria-hidden="true"></g>
-        </svg>
-        <span class="map-label" role="status" aria-atomic="true"></span>
-        <div class="map-controls">
-          <button type="button" aria-label="Zoom in" title="Zoom in" data-zoom="in"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button>
-          <button type="button" aria-label="Zoom out" title="Zoom out" data-zoom="out"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
-          <button type="button" aria-label="Reset map" title="Reset map" data-zoom="reset"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4"/></svg></button>
+      <section id="travel-map" aria-labelledby="map-heading" hidden>
+        <h2 id="map-heading">Travel map</h2>
+        <div class="map-frame">
+          <svg class="atlas" tabindex="0" role="group" aria-label="Interactive map of places I’ve visited. Use the arrow keys to explore cities, plus or minus to zoom and Escape to reset.">
+            <path class="land" fill-rule="evenodd" vector-effect="non-scaling-stroke"></path>
+            <g class="pins" aria-hidden="true"></g>
+          </svg>
+          <span class="map-label" role="status" aria-atomic="true"></span>
+          <div class="map-controls">
+            <button type="button" aria-label="Zoom in" title="Zoom in" data-zoom="in"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button>
+            <button type="button" aria-label="Zoom out" title="Zoom out" data-zoom="out"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+            <button type="button" aria-label="Reset map" title="Reset map" data-zoom="reset"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4"/></svg></button>
+          </div>
         </div>
       </section>
     </div>
