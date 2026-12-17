@@ -30,7 +30,7 @@ h1 {font-size:clamp(3rem,5.2vw,3.85rem);line-height:1}
 #skills h2 {font:600 .76rem/1.45 "DM Sans",Arial,sans-serif;letter-spacing:.115em;text-transform:uppercase;color:var(--accent)}
 .contact-links {gap:.45rem 1.45rem;font-size:.92rem}
 .contact-links a,.actions a {gap:.36rem;min-height:2.65rem;font-weight:500}
-.work,.bio {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter)}
+.work,.bio,.projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter)}
 .intro {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter);align-items:center;margin-block:1.35rem 1.6rem}
 .intro>p {font-size:1.105rem;line-height:1.58;text-wrap:pretty}
 .skill-columns {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(1rem,2.5vw,2rem);margin-top:.42rem}
@@ -62,12 +62,29 @@ h1 {font-size:clamp(3rem,5.2vw,3.85rem);line-height:1}
 .bio {margin-top:.85rem;row-gap:.85rem}
 .bio p,#unconfirmed p {font-size:.985rem;line-height:1.56;text-wrap:pretty}
 .bio p+p {margin-top:.85rem}
-#unconfirmed {display:flex;align-items:center;justify-content:space-between;gap:1.5rem;border-top:1px solid var(--line);padding-block:1.45rem}
+.projects {align-items:stretch;border-top:1px solid var(--line);padding-block:1.45rem}
+#unconfirmed {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.5rem}
 #unconfirmed h2 {font-size:2rem;margin-bottom:.45rem}
-#unconfirmed p {max-width:41rem}
 #unconfirmed p+p {margin-top:.55rem}
 #unconfirmed strong {font-weight:600}
 .actions {gap:0 1.4rem;flex:none;font-size:.92rem}
+#travel-map {position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;min-height:15.5rem;background:#eff5f6;border-radius:.25rem;user-select:none;-webkit-user-select:none}
+.atlas {position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline:none;-webkit-tap-highlight-color:transparent}
+.atlas.zoomed {touch-action:none}
+.atlas.over-pin {cursor:pointer}
+.atlas.dragging {cursor:grabbing}
+.atlas:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+.atlas .land {fill:#dcd7cb;stroke:#fff;stroke-width:.85;stroke-linejoin:round}
+.atlas circle {fill:var(--accent);stroke:#fff;stroke-width:1;pointer-events:none}
+.atlas circle.active {fill:var(--ink);stroke-width:1.75}
+.map-label {position:absolute;z-index:1;pointer-events:none;background:var(--paper);color:var(--ink);border-radius:.25rem;box-shadow:0 1px 9px #20202025;padding:.32rem .55rem;font:500 .825rem/1.35 "DM Sans",Arial,sans-serif;max-width:calc(100% - 1rem);width:max-content;text-align:center}
+.map-label:empty {display:none}
+.map-controls {position:absolute;bottom:.65rem;left:.65rem;display:flex;align-items:center;border-radius:.25rem;background:#fff;box-shadow:0 1px 5px #2020201c}
+.map-controls button {display:grid;place-items:center;width:2rem;height:2rem;background:none;cursor:pointer;border:0;padding:0;font:inherit;color:var(--ink);touch-action:manipulation}
+.map-controls button+button {border-left:1px solid var(--line)}
+.map-controls button:hover {color:var(--accent)}
+.map-controls button:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+@media (pointer:coarse) {.map-controls button {width:2.6rem;height:2.6rem}}
 footer {padding-block:1rem 1.6rem;border-top:1px solid var(--ink);justify-content:center}
 @media (max-width:61rem) {
   .contact-links {font-size:.88rem;gap:.15rem 1.05rem}
@@ -89,6 +106,8 @@ footer {padding-block:1rem 1.6rem;border-top:1px solid var(--ink);justify-conten
   .jump {display:flex;gap:0 1.25rem;font-size:.9rem;margin:0 0 1rem;font-weight:500}
   .jump a {padding-block:.7rem}
   .work,.work section,#unconfirmed {display:block}
+  .projects {grid-template-columns:1fr;padding-block:1.1rem 1.4rem;row-gap:1rem}
+  #travel-map {min-height:0;aspect-ratio:1.7}
   .work section+section {margin-top:1.8rem}
   .work h2,#about h2 {font-size:2rem}
   .clip {padding-block:.95rem}
@@ -96,7 +115,6 @@ footer {padding-block:1rem 1.6rem;border-top:1px solid var(--ink);justify-conten
   .tag,.credit {font-size:.8rem}
   .bio {grid-template-columns:1fr}
   #about {margin-block:1.6rem}
-  #unconfirmed {padding-block:1.1rem .8rem}
   .actions {margin-top:.5rem}
   footer {padding-block:.35rem 1.25rem}
 }
@@ -114,7 +132,7 @@ footer {padding-block:1rem 1.6rem;border-top:1px solid var(--ink);justify-conten
   header {display:flex;padding:0 0 .5rem}
   .contact-links {display:block}
   .contact-links a {min-height:0}
-  .work,.bio {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+  .work,.bio,.projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
   .intro,#about {margin-block:1rem}
   .intro>p,.bio p,#unconfirmed p {font-size:.91rem;line-height:1.4}
   #skills ul {font-size:.8rem}
@@ -127,5 +145,8 @@ footer {padding-block:1rem 1.6rem;border-top:1px solid var(--ink);justify-conten
   .clip {padding-block:.55rem;break-inside:avoid}
   .clip h3 {font-size:1rem}
   .clip a {padding:0}
-  #unconfirmed {display:flex;break-inside:avoid;padding-block:.8rem 0}
+  .projects {break-inside:avoid;padding-block:.8rem 0}
+  .map-controls,.map-label {display:none}
+  #travel-map {min-height:12rem;print-color-adjust:exact}
+  #unconfirmed {display:block}
 }
